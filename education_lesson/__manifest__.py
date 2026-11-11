@@ -16,8 +16,8 @@
     "data": [
         "security/ir.model.access.csv",
         "views/lesson_plans_views.xml",
-        "views/education_lesson_menu_views.xml",
         "views/grade_subject_views.xml",
+        "views/education_lesson_menu_views.xml",
     ],
     "installable": True,
     "application": True,

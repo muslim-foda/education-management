@@ -40,7 +40,6 @@ class StudentAttendance(models.Model):
     )
 
     total_hours_spent = fields.Float(
-        compute="_compute_total_hours_spent",
         store=True,
     )
     state = fields.Selection(

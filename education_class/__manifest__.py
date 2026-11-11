@@ -11,6 +11,7 @@
         "views/classes_views.xml",
         "views/class_attendance_views.xml",
         "views/class_attendance_tag_views.xml",
+        "views/class_location_views.xml",
         "views/education_classes_menu.xml",
     ],
     "assets": {},
