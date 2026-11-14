@@ -1,5 +1,5 @@
 {
-    "name": "Education Class",
+    "name": "Class Location",
     "version": "19.0.1.0.0",
     "category": "Tools",
     "summary": "Auto-generated module",
