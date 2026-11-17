@@ -47,6 +47,20 @@
     />
 
     <menuitem
+        id="education_core_menu_config_academics"
+        name="academics"
+        parent="education_core_menu_config"
+    />
+
+    <menuitem
+        id="education_core_menu_academic_year"
+        name="Academic Year"
+        parent="education_core_menu_config_academics"
+        action="academc_year_action"
+        sequence="80"
+    />
+
+    <menuitem
         id="education_core_menu_config_miscellaneous"
         name="Miscellaneous"
         parent="education_core_menu_config"

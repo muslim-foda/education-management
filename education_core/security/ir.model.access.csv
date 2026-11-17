@@ -2,3 +2,5 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_student,access.student,model_student,base.group_user,1,1,1,1
 access_hr.employee,access.hr.employee,model_hr_employee,base.group_user,1,1,1,1
 access_student.attendance,access.student.attendance,model_student_attendance,base.group_user,1,1,1,1
+access_academic.year,access.academic.year,model_academic_year,base.group_user,1,1,1,1
+access_academic.term,access.academic.term,model_academic_term,base.group_user,1,1,1,1

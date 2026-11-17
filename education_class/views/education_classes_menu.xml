@@ -26,7 +26,7 @@
     <menuitem
         id="menu_class_location"
         name="Location"
-        parent="education_core.education_core_menu_config"
+        parent="education_core.education_core_menu_config_academics"
         action="education_class_location_action"
         sequence="6"
     />
