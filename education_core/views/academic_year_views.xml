@@ -10,8 +10,8 @@
         </field>
     </record>
 
-    <record id="academic_year_view_list" model="ir.ui.view">
-        <field name="name">academic.year.list</field>
+    <record id="academic_year_view_form" model="ir.ui.view">
+        <field name="name">academic.year.form</field>
         <field name="model">academic.year</field>
         <field name="arch" type="xml">
             <form string="Academic Year">
@@ -29,6 +29,7 @@
                             <field name="name" placeholder="Ex. Year 2026-2027" />
                         </h1>
                     </div>
+
                     <group name="year_details1">
                         <group name="year_details2">
                             <label for="start_date" string="Duration" />
@@ -44,7 +45,10 @@
                                 style="width:25% !important;"
                             />
                                 </div>
-                            <!-- <field name="session_id" options="{'no_create_edit': True, 'no_create': True, 'no_edit': True}"/> -->
+                            <field
+                                name="session_id"
+                                options="{'no_create_edit': True, 'no_create': True, 'no_edit': True}"
+                            />
                         </group>
 
                         <group name="year_details3">

@@ -1,0 +1,127 @@
+<odoo>
+    <record id="sessions_view_list" model="ir.ui.view">
+        <field name="name">sessions.list</field>
+        <field name="model">session</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+            </list>
+        </field>
+    </record>
+
+    <record id="academic_year_view_list" model="ir.ui.view">
+        <field name="name">session</field>
+        <field name="model">session</field>
+        <field name="arch" type="xml">
+            <form string="Session" duplicate="0">
+                <header>
+                    <button
+                        name="progress_session"
+                        string="Start"
+                        type="object"
+                        class="oe_highlight"
+                        invisible="state != 'new' or id == False "
+                        confirm="Are you sure you want to start this session?"
+                    />
+                    <button
+                        name="complete_session"
+                        string="Complete"
+                        type="object"
+                        class="oe_highlight"
+                        invisible="state != 'progress' or id == False"
+                        confirm="Are you sure you want to complete this session?"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <label for="name" string="Session" />
+                            <field
+                                name="name"
+                                placeholder="Session 2026-2027"
+                                readonly="state != 'new'"
+                            />
+                        </h1>
+                    </div>
+                    <br />
+                    <group>
+                        <group>
+                            <field name="start_date" readonly="state != 'new'" />
+                        </group>
+                        <group>
+                            <field name="end_date" readonly="state != 'new'" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="academic_year" string="Academic Year">
+                            <field
+                                name="academic_year_ids"
+                                context="{'list_view_ref':'wk_school_management.view_session_academic_year_tree'}"
+                            >
+                                <form string="Academic Year">
+                                    <sheet>
+                                        <div class="oe_title">
+                                            <h1>
+                                                <label for="name" string="Title" />
+                                                <field
+                                                    name="name"
+                                                    placeholder="Ex. Year 2026-2027"
+                                                />
+                                            </h1>
+                                        </div>
+                                        <group name="year_details1">
+                                            <group name="year_details2">
+                                                <label
+                                                    for="start_date"
+                                                    string="Duration"
+                                                />
+                                                <div>
+                                                            <field
+                                                    name="start_date"
+                                                    class="oe_inline"
+                                                    style="width:25% !important;"
+                                                /> - <field
+                                                    name="end_date"
+                                                    class="oe_inline"
+                                                    nolabel="1"
+                                                    style="width:25% !important;"
+                                                />
+                                                        </div>
+                                            </group>
+
+                                            <group name="year_details3">
+                                                <field name="divide_weightage" />
+                                            </group>
+                                        </group>
+                                        <notebook>
+                                            <page name="terms" string="Terms">
+                                                <field name="term_ids">
+                                                    <list editable="bottom">
+                                                        <field name="name" />
+                                                        <field name="start_date" />
+                                                        <field name="end_date" />
+                                                        <field
+                                                            name="weightage"
+                                                            readonly="parent.divide_weightage == True"
+                                                        />
+                                                    </list>
+                                                </field>
+                                            </page>
+                                        </notebook>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sessions_action" model="ir.actions.act_window">
+        <field name="name">session</field>
+        <field name="res_model">session</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

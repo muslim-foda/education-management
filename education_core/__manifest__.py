@@ -15,6 +15,7 @@
         "data/ir_sequence.xml",
         "views/student_attendance_views.xml",
         "views/academic_year_views.xml",
+        "views/sessions_views.xml",
         "menu/education_core_menu.xml",
     ],
     "assets": {},

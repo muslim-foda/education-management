@@ -9,42 +9,40 @@ class AcademicYear(models.Model):
     name = fields.Char(
         string="Title",
         required=True,
-        tracking=True,
     )
 
     start_date = fields.Date(
         required=True,
-        tracking=True,
     )
 
     end_date = fields.Date(
         required=True,
-        tracking=True,
     )
 
     divide_weightage = fields.Boolean(
         default=False,
     )
+    session_id = fields.Many2one(
+        comodel_name="session",
+        ondelete="cascade",
+        index=True,
+    )
 
     session_status = fields.Selection(
         selection=[
-            ("new", "New"),
+            ("new", "extNew"),
             ("progress", "In Progress"),
             ("complete", "Complete"),
         ],
         default="new",
         required=True,
-        tracking=True,
     )
 
     term_ids = fields.One2many(
         comodel_name="academic.term",
         inverse_name="academic_year_id",
     )
-
-    description = fields.Html(
-        string="Internal Notes",
-    )
+    description = fields.Text()
 
     _date_range_check = models.Constraint(
         "CHECK(start_date <= end_date)",
