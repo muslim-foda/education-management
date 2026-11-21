@@ -4,7 +4,7 @@ from odoo.exceptions import ValidationError
 
 class AcademicYear(models.Model):
     _name = "academic.year"
-    _description = "+ Year"
+    _description = "Academic Year"
 
     name = fields.Char(
         string="Title",
@@ -29,13 +29,10 @@ class AcademicYear(models.Model):
     )
 
     session_status = fields.Selection(
-        selection=[
-            ("new", "extNew"),
-            ("progress", "In Progress"),
-            ("complete", "Complete"),
-        ],
-        default="new",
-        required=True,
+        related="session_id.state",
+        string="Session Status",
+        store=True,
+        readonly=True,
     )
 
     term_ids = fields.One2many(
@@ -59,17 +56,10 @@ class AcademicTerm(models.Model):
         required=True,
     )
 
-    start_date = fields.Date(
-        required=True,
-    )
+    start_date = fields.Date(required=True)
+    end_date = fields.Date(required=True)
 
-    end_date = fields.Date(
-        required=True,
-    )
-
-    weightage = fields.Float(
-        default=0.0,
-    )
+    weightage = fields.Float(default=0.0)
 
     academic_year_id = fields.Many2one(
         comodel_name="academic.year",
@@ -80,21 +70,34 @@ class AcademicTerm(models.Model):
 
     _date_range_check = models.Constraint(
         "CHECK(start_date <= end_date)",
-        "The term start date must be before or equal to its end date.",
+        "The term start date must be before or equal to the end date.",
     )
 
-    @api.constrains("start_date", "end_date", "academic_year_id")
-    def _check_term_dates_within_academic_year(self):
+    @api.constrains(
+        "start_date",
+        "end_date",
+        "academic_year_id",
+    )
+    def _check_term_dates(self):
         for term in self:
             year = term.academic_year_id
-            if (
-                year
-                and term.start_date
-                and term.end_date
-                and year.start_date
-                and year.end_date
-                and (term.start_date < year.start_date or term.end_date > year.end_date)
-            ):
+
+            # 1. Check session selection
+            if not year.session_id:
+                raise ValidationError(
+                    self.env._("You cannot create a term without selecting a session.")
+                )
+
+            # 2. Check session status
+            if year.session_status != "progress":
+                raise ValidationError(
+                    self.env._(
+                        "You can only create terms when the session is In Progress."
+                    )
+                )
+
+            # 3. Check term dates within academic year duration
+            if term.start_date < year.start_date or term.end_date > year.end_date:
                 raise ValidationError(
                     self.env._(
                         "The term dates must be within the academic year's duration."
